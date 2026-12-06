@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đếm Ngược Ngày Anh Về • 12/12/2026 ❤️</title>
+  <title>Đếm Ngược Ngày Anh Về • 11/12/2026 ❤️</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,6 +29,8 @@
               300: '#FF9EBC',
               400: '#FF709D',
               500: '#F44D82',
+              600: '#BE185D',
+              700: '#9D174D',
             },
             cream: {
               50: '#FFFDF8',
@@ -42,7 +44,13 @@
               400: '#84B08D',
               500: '#64946E',
               600: '#4C7A56',
-            }
+              700: '#3F6B48',
+              800: '#31583A',
+            },
+            ink: {
+              DEFAULT: '#4A333B',
+              muted: '#6B555D',
+            },
           }
         }
       }
@@ -55,7 +63,7 @@
       background: linear-gradient(160deg, #FFF3F7 0%, #FFFBF2 48%, #EEF6F0 100%);
       min-height: 100vh;
       overflow-x: hidden;
-      color: #4A3B40;
+      color: #4A333B;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -84,6 +92,7 @@
       50% { transform: translate(-50%, -6px) rotate(4deg); }
     }
     .soldier-march {
+      transform: translateX(-50%);
       animation: marchBounce 0.85s ease-in-out infinite;
     }
 
@@ -144,8 +153,23 @@
     .squishy-btn {
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
     }
-    .squishy-btn:active {
-      transform: scale(0.94);
+    @media (prefers-reduced-motion: no-preference) {
+      .squishy-btn:active { transform: scale(0.94); }
+    }
+
+    :is(button, input, #celebrationHeading):focus-visible {
+      outline: 2px solid #BE185D;
+      outline-offset: 3px;
+    }
+
+    #miniToast:empty { padding: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cloud-float-1, .cloud-float-2, .animate-heartbeat, .soldier-march,
+      .wiggle-soft, .pop-tick, .note-reveal, .toast-in {
+        animation: none;
+      }
+      #fxCanvas, .bg-particle { display: none; }
     }
 
     /* Toast thông báo nhỏ */
@@ -158,10 +182,10 @@
     }
   </style>
 </head>
-<body class="relative selection:bg-blush-200 selection:text-blush-500">
+<body class="relative selection:bg-blush-200 selection:text-blush-700">
 
   <!-- Canvas hiệu ứng pháo giấy & tim bay toàn màn hình -->
-  <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
   <!-- Nền mây pastel & trái tim lơ lửng -->
   <div id="bgDecor" class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
@@ -180,20 +204,21 @@
   </div>
 
   <!-- Thanh điều khiển nhỏ góc trên phải (Âm thanh) -->
-  <div class="fixed top-3 right-3 sm:top-5 sm:right-5 z-40">
+  <div class="absolute top-3 right-3 sm:fixed sm:top-5 sm:right-5 z-40">
     <button
       id="soundToggleBtn"
       type="button"
-      title="Bật/Tắt âm thanh dễ thương"
-      class="squishy-btn flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/90 border-2 border-blush-200 text-xs sm:text-sm font-bold text-blush-500 shadow-sm hover:bg-blush-50"
+      aria-label="Âm thanh"
+      aria-pressed="true"
+      class="squishy-btn flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-white/90 border-2 border-blush-200 text-xs sm:text-sm font-bold text-blush-600 shadow-sm hover:bg-blush-50"
     >
-      <span id="soundIcon">🔊</span>
-      <span class="hidden sm:inline" id="soundLabel">Âm thanh: Bật</span>
+      <span id="soundIcon" aria-hidden="true">🔊</span>
+      <span class="hidden sm:inline" id="soundLabel" aria-hidden="true">Âm thanh: Bật</span>
     </button>
   </div>
 
   <!-- Nội dung chính -->
-  <main class="relative z-10 max-w-2xl mx-auto px-4 pt-8 pb-16 sm:pt-12 space-y-6">
+  <main class="relative z-10 max-w-2xl mx-auto px-4 pt-14 pb-16 sm:pt-12 space-y-6">
 
     <!-- 1. HEADER & MINH HỌA CHIBI DỄ THƯƠNG -->
     <header class="text-center space-y-3">
@@ -225,18 +250,18 @@
             <!-- Nụ cười ấm áp -->
             <path d="M55 68C57 71 63 71 65 68" stroke="#3D2C2E" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
-          <span class="mt-1 px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-600 text-xs font-bold">Anh bộ đội 🪖</span>
+          <span class="mt-1 px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">Anh bộ đội 🪖</span>
         </div>
 
         <!-- Trái tim nhịp đập ở giữa -->
         <div class="flex flex-col items-center -mt-3">
           <div class="animate-heartbeat">
-            <svg class="w-11 h-11 sm:w-14 sm:h-14 drop-shadow-sm" viewBox="0 0 64 64" fill="none">
+            <svg class="w-11 h-11 sm:w-14 sm:h-14 drop-shadow-sm" viewBox="0 0 64 64" fill="none" aria-hidden="true">
               <path d="M32 56C32 56 8 41.2 8 22.8C8 14.5 14.5 8 22.4 8C27.1 8 30.8 10.4 32 13.6C33.2 10.4 36.9 8 41.6 8C49.5 8 56 14.5 56 22.8C56 41.2 32 56 32 56Z" fill="#FF709D"/>
               <path d="M20 17C16.5 18 14.5 21 14.5 24.5" stroke="#FFD6E4" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </div>
-          <span class="text-[11px] font-cute font-semibold text-blush-400">nhớ em lắm</span>
+          <span class="text-[11px] font-cute font-semibold text-blush-600">nhớ em lắm</span>
         </div>
 
         <!-- Chibi Người Yêu -->
@@ -267,18 +292,18 @@
             <!-- Nụ cười ngọt ngào -->
             <path d="M55 68C57.5 71.5 62.5 71.5 65 68" stroke="#3D2C2E" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
-          <span class="mt-1 px-2.5 py-0.5 rounded-full bg-blush-100 text-blush-500 text-xs font-bold">Em bé của anh 🌸</span>
+          <span class="mt-1 px-2.5 py-0.5 rounded-full bg-blush-100 text-blush-600 text-xs font-bold">Em bé của anh 🌸</span>
         </div>
       </div>
 
       <!-- Tiêu đề chính -->
       <div class="space-y-2">
-        <h1 class="font-cute text-2xl sm:text-4xl font-bold text-[#4A333B] leading-tight">
+        <h1 class="font-cute text-2xl sm:text-4xl font-bold text-ink leading-tight">
           Đếm Ngược Ngày Anh Về Bên Em
         </h1>
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border-2 border-blush-200 shadow-sm text-xs sm:text-sm font-bold text-blush-500">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border-2 border-blush-200 shadow-sm text-xs sm:text-sm font-bold text-blush-600">
           <span>🗓️</span>
-          <span>08:00 • Thứ Bảy, 12/12/2026</span>
+          <span>09:00 • Thứ Sáu, 11/12/2026</span>
           <span>✨</span>
         </div>
       </div>
@@ -288,42 +313,42 @@
     <section class="cute-card rounded-3xl p-5 sm:p-7">
       <!-- Khu vực hiển thị khi đang đếm ngược -->
       <div id="countdownView">
-        <p class="text-center text-xs sm:text-sm font-semibold text-[#7A646C] mb-4">
+        <p class="text-center text-xs sm:text-sm font-semibold text-ink-muted mb-4">
           Chỉ còn từng này thời gian nữa là mình được gặp nhau rồi nè 💞
         </p>
 
         <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
           <!-- Ngày -->
           <div class="flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-blush-50 to-blush-100/70 border-2 border-blush-200/80 py-3.5 sm:py-5 px-1 shadow-sm">
-            <span id="daysVal" class="font-cute text-3xl sm:text-5xl font-bold text-blush-500 leading-none">00</span>
+            <span id="daysVal" class="font-cute text-3xl sm:text-5xl font-bold text-blush-600 leading-none">00</span>
             <span class="mt-1.5 text-[11px] sm:text-sm font-bold text-[#7A5461]">Ngày</span>
           </div>
 
           <!-- Giờ -->
           <div class="flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-cream-50 to-cream-200/70 border-2 border-amber-200/80 py-3.5 sm:py-5 px-1 shadow-sm">
-            <span id="hoursVal" class="font-cute text-3xl sm:text-5xl font-bold text-amber-500 leading-none">00</span>
+            <span id="hoursVal" class="font-cute text-3xl sm:text-5xl font-bold text-amber-800 leading-none">00</span>
             <span class="mt-1.5 text-[11px] sm:text-sm font-bold text-[#7D6545]">Giờ</span>
           </div>
 
           <!-- Phút -->
           <div class="flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-sage-50 to-sage-100/80 border-2 border-sage-200 py-3.5 sm:py-5 px-1 shadow-sm">
-            <span id="minutesVal" class="font-cute text-3xl sm:text-5xl font-bold text-sage-600 leading-none">00</span>
-            <span class="mt-1.5 text-[11px] sm:text-sm font-bold text-sage-600">Phút</span>
+            <span id="minutesVal" class="font-cute text-3xl sm:text-5xl font-bold text-sage-700 leading-none">00</span>
+            <span class="mt-1.5 text-[11px] sm:text-sm font-bold text-sage-700">Phút</span>
           </div>
 
           <!-- Giây -->
           <div class="flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-pink-50 to-rose-100/80 border-2 border-rose-200 py-3.5 sm:py-5 px-1 shadow-sm">
-            <span id="secondsVal" class="font-cute text-3xl sm:text-5xl font-bold text-rose-500 leading-none">00</span>
-            <span class="mt-1.5 text-[11px] sm:text-sm font-bold text-rose-500">Giây</span>
+            <span id="secondsVal" class="font-cute text-3xl sm:text-5xl font-bold text-rose-700 leading-none">00</span>
+            <span class="mt-1.5 text-[11px] sm:text-sm font-bold text-rose-700">Giây</span>
           </div>
         </div>
       </div>
 
       <!-- Khu vực hiển thị khi ĐÃ ĐẾN NGÀY VỀ (hoặc đang xem thử) -->
       <div id="celebrationView" class="hidden text-center py-4 space-y-3">
-        <div class="text-5xl sm:text-6xl animate-bounce">🎉🪖❤️🏠</div>
-        <h2 class="font-cute text-2xl sm:text-3xl font-bold text-blush-500">
-          Đã 8h ngày 12/12 rồi! Anh đã về bên em ❤️
+        <div class="text-5xl sm:text-6xl motion-safe:animate-bounce" aria-hidden="true">🎉🪖❤️🏠</div>
+        <h2 id="celebrationHeading" tabindex="-1" class="font-cute text-2xl sm:text-3xl font-bold text-blush-600">
+          Đã 9h ngày 11/12 rồi! Anh đã về bên em ❤️
         </h2>
         <p class="text-sm sm:text-base font-semibold text-[#6D565E]">
           Cảm ơn em bé đã luôn kiên nhẫn chờ đợi anh suốt những ngày đi quân sự nha. Mau ra ôm anh một cái thật chặt nào! 🤗✨
@@ -331,7 +356,7 @@
         <button
           id="moreConfettiBtn"
           type="button"
-          class="squishy-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-blush-400 to-rose-400 text-white font-bold text-sm shadow-md hover:brightness-105"
+          class="squishy-btn inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-blush-600 to-rose-700 text-white font-bold text-sm shadow-md hover:brightness-105 motion-reduce:hidden"
         >
           <span>🎊</span>
           <span>Bắn thêm pháo tim ăn mừng!</span>
@@ -341,10 +366,10 @@
       <!-- 3. THANH HÀNH TRÌNH ANH ĐI BỘ VỀ NHÀ -->
       <div class="mt-7 pt-5 border-t-2 border-dashed border-blush-100">
         <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
-          <span class="text-sage-600 flex items-center gap-1.5">
+          <span class="text-sage-700 flex items-center gap-1.5">
             <span>🌿</span> Hành trình về với em
           </span>
-          <span id="progressPercentText" class="px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-600 font-cute">
+          <span id="progressPercentText" class="px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 font-cute">
             0%
           </span>
         </div>
@@ -356,7 +381,7 @@
             <!-- Phần đã hoàn thành -->
             <div
               id="progressFill"
-              class="h-full rounded-full bg-gradient-to-r from-sage-400 via-blush-300 to-blush-400 transition-all duration-700 ease-out"
+              class="h-full rounded-full bg-gradient-to-r from-sage-400 via-blush-300 to-blush-400 motion-safe:transition-[width] duration-700 ease-out"
               style="width: 0%"
             ></div>
             <!-- Đường nét đứt trang trí ở giữa -->
@@ -366,12 +391,10 @@
           </div>
 
           <!-- Icon Chú bộ đội đang bước đi theo % -->
-          <div
-            id="walkingSoldier"
-            class="soldier-march absolute top-0 transition-all duration-700 ease-out flex flex-col items-center pointer-events-none"
-            style="left: 5%"
-          >
-            <span class="text-2xl sm:text-3xl drop-shadow-sm" role="img" aria-label="Anh bộ đội đang đi về">🪖</span>
+          <div class="absolute inset-y-0 left-5 right-16 pointer-events-none sm:right-[4.75rem]">
+            <div id="walkingSoldier" class="soldier-march absolute top-0 motion-safe:transition-[left] duration-700 ease-out" style="left: 0%">
+              <span class="text-2xl sm:text-3xl drop-shadow-sm" role="img" aria-label="Anh bộ đội đang đi về">🪖</span>
+            </div>
           </div>
 
           <!-- Đích đến: Ngôi nhà & Trái tim đang chờ -->
@@ -380,10 +403,10 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between text-[11px] sm:text-xs font-semibold text-[#8A757D]">
+        <div class="grid grid-cols-2 gap-y-1 text-[11px] font-semibold text-ink-muted sm:grid-cols-[auto_1fr_auto] sm:gap-x-3 sm:text-xs">
           <span>12/11 • Bắt đầu</span>
-          <span id="progressCaption" class="text-blush-500 font-bold text-center">Sắp được ôm em rồi!</span>
-          <span>12/12 • Về nhà ❤️</span>
+          <span id="progressCaption" class="col-span-2 row-start-2 text-center font-bold text-blush-600 sm:col-auto sm:row-start-auto">Sắp được ôm em rồi!</span>
+          <span class="col-start-2 row-start-1 text-right sm:col-start-auto sm:row-start-auto">11/12 • Về nhà ❤️</span>
         </div>
       </div>
     </section>
@@ -391,10 +414,10 @@
     <!-- 4. NÚT GỬI CÁI ÔM / NHỚ QUÁ BẤM VÀO ĐÂY -->
     <section class="cute-card rounded-3xl p-5 sm:p-6 text-center space-y-4">
       <div class="space-y-1">
-        <h2 class="font-cute text-xl sm:text-2xl font-bold text-[#4A333B]">
+        <h2 class="font-cute text-xl sm:text-2xl font-bold text-ink">
           Lúc nào nhớ anh quá thì bấm vào đây nha 🥺
         </h2>
-        <p class="text-xs sm:text-sm font-medium text-[#7D666E]">
+        <p class="text-xs sm:text-sm font-medium text-ink-muted">
           Mỗi lần em bấm là gửi thêm một cái ôm siêu to tiếp sức cho anh đó!
         </p>
       </div>
@@ -403,16 +426,16 @@
         <button
           id="hugBtn"
           type="button"
-          class="squishy-btn group relative inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-blush-400 via-pink-400 to-rose-400 text-white font-cute text-lg sm:text-xl font-bold shadow-lg shadow-blush-300/50 hover:brightness-105 focus:outline-none focus:ring-4 focus:ring-blush-200"
+          class="squishy-btn group relative inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-blush-600 via-pink-700 to-rose-700 text-white font-cute text-lg sm:text-xl font-bold shadow-lg shadow-blush-300/50 hover:brightness-105"
         >
-          <span class="text-2xl group-hover:scale-125 transition-transform">🤗</span>
+          <span class="text-2xl motion-safe:group-hover:scale-125 motion-safe:transition-transform">🤗</span>
           <span>Gửi cái ôm cho anh!</span>
           <span class="text-xl">💖</span>
         </button>
 
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-blush-50 border border-blush-200 text-sm font-bold text-blush-500">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-blush-50 border border-blush-200 text-sm font-bold text-blush-600">
           <span>Số cái ôm em đã gửi:</span>
-          <span id="hugCount" class="font-cute text-lg text-rose-500">0</span>
+          <span id="hugCount" class="font-cute text-lg text-rose-700">0</span>
           <span>cái ôm 💌</span>
         </div>
       </div>
@@ -426,11 +449,11 @@
             💌
           </div>
           <div>
-            <h2 class="font-cute text-lg sm:text-xl font-bold text-[#4A333B]">Lọ Thư Anh Nhắn Gửi</h2>
-            <p class="text-xs font-semibold text-[#8A757D]">Mỗi ngày mở vài mảnh thư cho đỡ nhớ nha</p>
+            <h2 class="font-cute text-lg sm:text-xl font-bold text-ink">Lọ Thư Anh Nhắn Gửi</h2>
+            <p class="text-xs font-semibold text-ink-muted">Mỗi ngày mở vài mảnh thư cho đỡ nhớ nha</p>
           </div>
         </div>
-        <span id="noteIndexBadge" class="px-2.5 py-1 rounded-full bg-cream-200 text-amber-700 text-xs font-bold">
+        <span id="noteIndexBadge" class="px-2.5 py-1 rounded-full bg-cream-200 text-amber-800 text-xs font-bold">
           #1/15
         </span>
       </div>
@@ -451,7 +474,7 @@
         <button
           id="newNoteBtn"
           type="button"
-          class="squishy-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-bold shadow-md shadow-sage-200"
+          class="squishy-btn inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-full bg-sage-700 hover:bg-sage-800 text-white text-sm font-bold shadow-md shadow-sage-200"
         >
           <span>✨</span>
           <span>Mở mảnh thư tiếp theo</span>
@@ -460,7 +483,7 @@
       </div>
     </section>
 
-    <!-- 6. CHECKLIST NGÀY VỀ 12/12 -->
+    <!-- 6. CHECKLIST NGÀY VỀ 11/12 -->
     <section class="cute-card rounded-3xl p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
@@ -468,32 +491,35 @@
             📝
           </div>
           <div>
-            <h2 class="font-cute text-lg sm:text-xl font-bold text-[#4A333B]">Checklist Ngày Về 12/12</h2>
-            <p class="text-xs font-semibold text-[#8A757D]">Những điều tụi mình nhất định làm bù nha!</p>
+            <h2 class="font-cute text-lg sm:text-xl font-bold text-ink">Checklist Ngày Về 11/12</h2>
+            <p class="text-xs font-semibold text-ink-muted">Những điều tụi mình nhất định làm bù nha!</p>
           </div>
         </div>
-        <span id="checklistProgress" class="px-2.5 py-1 rounded-full bg-blush-100 text-blush-500 text-xs font-bold">
+        <span id="checklistProgress" class="px-2.5 py-1 rounded-full bg-blush-100 text-blush-600 text-xs font-bold">
           0/4
         </span>
       </div>
 
       <!-- Danh sách việc cần làm -->
-      <ul id="checklistContainer" class="space-y-2.5">
-        <!-- Render động bằng JavaScript -->
-      </ul>
+      <ul id="checklistContainer" class="space-y-2.5"></ul>
+      <p id="checklistEmpty" hidden class="text-sm font-semibold text-ink-muted">
+        Danh sách đang trống. Em thêm điều muốn làm cùng anh nhé! 🌸
+      </p>
 
       <!-- Thêm điều ước mới -->
       <form id="addWishForm" class="flex gap-2 pt-2">
+        <label for="newWishInput" class="sr-only">Điều muốn làm cùng anh ngày 11/12</label>
         <input
           id="newWishInput"
           type="text"
           maxlength="80"
-          placeholder="Em muốn làm gì thêm vào ngày 12/12?..."
-          class="flex-1 px-4 py-2.5 rounded-2xl bg-white border-2 border-blush-200 text-sm font-semibold text-[#4A333B] placeholder:text-[#B59EA6] focus:outline-none focus:border-blush-400"
+          required
+          placeholder="Em muốn làm gì thêm vào ngày 11/12?..."
+          class="min-w-0 flex-1 px-4 py-2.5 rounded-2xl bg-white border-2 border-blush-600/75 text-sm font-semibold text-ink placeholder:text-ink-muted"
         />
         <button
           type="submit"
-          class="squishy-btn px-4 py-2.5 rounded-2xl bg-blush-400 hover:bg-blush-500 text-white text-sm font-bold shadow-sm whitespace-nowrap"
+          class="squishy-btn min-h-[44px] px-4 py-2.5 rounded-2xl bg-blush-600 hover:bg-blush-700 text-white text-sm font-bold shadow-sm whitespace-nowrap"
         >
           + Thêm
         </button>
@@ -502,17 +528,20 @@
 
     <!-- 7. FOOTER & NÚT XEM THỬ NGÀY VỀ -->
     <footer class="text-center pt-4 space-y-3">
-      <p class="font-cute text-sm text-[#866E76]">
+      <p class="font-cute text-sm text-ink-muted">
         Làm riêng cho người thương của anh 🪖❤️🌸
       </p>
-      <div>
+      <div id="previewControls">
         <button
           id="previewToggleBtn"
           type="button"
-          class="squishy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/75 border border-blush-200 text-xs font-bold text-[#8A727A] hover:text-blush-500 hover:border-blush-300 transition-colors"
+          aria-pressed="false"
+          aria-controls="celebrationView"
+          class="squishy-btn inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/75 border border-blush-200 text-xs font-bold text-ink-muted hover:text-blush-600 hover:border-blush-300 aria-pressed:bg-blush-100 aria-pressed:text-blush-600 transition-colors"
         >
-          <span id="previewBtnIcon">🎉</span>
-          <span id="previewBtnText">Xem thử ngày về 12/12</span>
+          <span id="previewBtnIcon" aria-hidden="true">🎉</span>
+          <span>Xem thử ngày về 11/12</span>
+          <span id="previewReturnText" aria-hidden="true" hidden>· Quay lại đồng hồ</span>
         </button>
       </div>
     </footer>
@@ -521,34 +550,35 @@
   <!-- Toast nhỏ xinh hiện lời nhắn khi gửi ôm / thêm checklist -->
   <div
     id="miniToast"
-    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#4A333B]/95 text-white text-xs sm:text-sm font-bold shadow-lg whitespace-nowrap max-w-[92vw] truncate"
-  >
-    Đã gửi cái ôm siêu to cho anh! 🤗💖
-  </div>
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-max max-w-[92vw] px-5 py-2.5 rounded-2xl bg-ink/95 text-center text-white text-xs sm:text-sm font-bold shadow-lg pointer-events-none"
+  ></div>
 
   <script>
     // =========================================================================
     // 1. CẤU HÌNH MỐC THỜI GIAN & DỮ LIỆU NGỌT NGÀO
     // =========================================================================
-    // Mốc về nhà: 08:00:00 ngày 12/12/2026 theo giờ Việt Nam (UTC+07:00)
-    const TARGET_TIME = new Date('2026-12-12T08:00:00+07:00').getTime();
-    // Mốc bắt đầu khóa quân sự (mặc định 30 ngày trước ngày về: 12/11/2026 08:00)
+    // Mốc về nhà: 09:00:00 ngày 11/12/2026 theo giờ Việt Nam (UTC+07:00)
+    const TARGET_TIME = new Date('2026-12-11T09:00:00+07:00').getTime();
+    // Mốc bắt đầu khóa quân sự: 12/11/2026 08:00
     const START_TIME = new Date('2026-11-12T08:00:00+07:00').getTime();
 
     // Danh sách 15 mảnh thư nhắn gửi dễ thương
     const SWEET_NOTES = [
       "Đếm từng ngày để được ôm em thật chặt nè! Chờ anh về nhé em bé ơi ❤️",
       "Hôm nay trời nắng hay mưa? Dù bận thế nào em cũng nhớ ăn uống đầy đủ và ngủ sớm nha 🍱🌙",
-      "Sắp 8h ngày 12/12 rồi, chỉ còn vài hôm nữa thôi là anh lại được nắm tay em đi khắp nơi!",
+      "Sắp 9h ngày 11/12 rồi, chỉ còn vài hôm nữa thôi là anh lại được nắm tay em đi khắp nơi!",
       "Ở trong này tập luyện hơi mệt chút xíu, nhưng cứ nghĩ tới nụ cười của em là anh hết mệt liền 🪖✨",
       "Nếu hôm nay có chuyện gì làm em buồn, cứ bấm gửi ôm cho anh nha, anh luôn ở đây thương em 🥺💖",
       "Về một cái là anh dẫn em đi ăn sạch mấy món ngon em thích nhất luôn, hứa đó!",
       "Cảm ơn em vì đã luôn kiên nhẫn, ngoan ngoãn chờ anh đi quân sự về nhé 🌸",
       "Mỗi lần nhìn lên trời buổi tối, anh lại ước gì đang được ngồi cạnh em lúc này 🌟",
-      "Em nhớ uống nhiều nước, giữ gìn sức khỏe để ngày 12/12 thật xinh tươi đón anh nha 💧🌷",
+      "Em nhớ uống nhiều nước, giữ gìn sức khỏe để ngày 11/12 thật xinh tươi đón anh nha 💧🌷",
       "Đi xa vài tuần mới thấy mình thương em nhiều hơn gấp trăm nghìn lần luôn á!",
       "Đừng thức khuya quá nha cô bé, ngủ ngon rồi mai lại bớt đi một ngày xa nhau rồi 😴💤",
-      "8 giờ sáng ngày 12/12, việc đầu tiên anh làm là ôm em thật lâu không muốn buông luôn 🤗",
+      "9 giờ sáng ngày 11/12, việc đầu tiên anh làm là ôm em thật lâu không muốn buông luôn 🤗",
       "Cố lên nha hai đứa mình! Qua đợt này là tha hồ dính nhau bù những ngày xa cách 💞",
       "Hôm nay em đã cười thật tươi chưa? Gửi em một nụ hôn gió từ khu quân sự nè 😘💨",
       "Thương em nhất trên đời! Chỉ cần em ở đó chờ, anh nhất định chạy thật nhanh về bên em 🏃‍♂️❤️"
@@ -558,13 +588,13 @@
     const HUG_TOASTS = [
       "Anh nhận được cái ôm ấm áp của em rồi nha! 🤗💖",
       "Nạp đầy 100% năng lượng yêu thương cho anh bộ đội ⚡❤️",
-      "Ôm từ xa một cái, 12/12 ôm bù gấp 10 lần nhé! 🫂✨",
+      "Ôm từ xa một cái, 11/12 ôm bù gấp 10 lần nhé! 🫂✨",
       "Tim anh vừa đập thình thịch vì nhớ em đó 💓🪖",
       "Cái ôm này ngọt hơn cả trà sữa luôn em ơi 🧋🌸",
       "Gửi lại em một cái thơm má siêu to nè! 😘💕"
     ];
 
-    // Checklist mặc định cho ngày về 12/12
+    // Checklist mặc định cho ngày về 11/12
     const DEFAULT_CHECKLIST = [
       { id: 'w1', text: 'Ôm nhau thật lâu bù những ngày xa cách 🤗', done: false },
       { id: 'w2', text: 'Đi ăn món ngon em thích nhất 🍜🍰', done: false },
@@ -599,23 +629,24 @@
       }
     }
 
-    let soundEnabled = safeGetStorage(STORAGE_KEYS.SOUND, true);
+    let soundEnabled = safeGetStorage(STORAGE_KEYS.SOUND, true) !== false;
     let audioCtx = null;
 
     /**
      * Phát âm thanh chuông nhỏ dễ thương bằng Web Audio API (không cần file mp3 ngoài)
      */
-    function playCuteChime(type = 'hug') {
-      if (!soundEnabled) return;
+    async function playCuteChime(type, fromInteraction = true) {
+      if (!soundEnabled || (!audioCtx && !fromInteraction)) return;
       try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
         if (!audioCtx) {
           audioCtx = new AudioContextClass();
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
+        if (audioCtx.state !== 'running' && fromInteraction) {
+          await audioCtx.resume();
         }
+        if (!soundEnabled || audioCtx.state !== 'running') return;
 
         const now = audioCtx.currentTime;
         // Chọn chuỗi nốt nhạc ngũ cung ngọt ngào
@@ -649,6 +680,7 @@
     // =========================================================================
     // 3. HIỆU ỨNG CANVAS: TRÁI TIM & PHÁO GIẤY BAY MƯỢT MÀ
     // =========================================================================
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const fxCanvas = document.getElementById('fxCanvas');
     const fxCtx = fxCanvas.getContext('2d');
     let particles = [];
@@ -660,7 +692,7 @@
       fxCanvas.height = window.innerHeight * dpr;
       fxCanvas.style.width = window.innerWidth + 'px';
       fxCanvas.style.height = window.innerHeight + 'px';
-      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fxCtx?.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
@@ -668,6 +700,7 @@
     const PARTICLE_COLORS = ['#FF709D', '#FF9EBC', '#FFD166', '#84B08D', '#FF5C8A', '#FFB3C6', '#A8D5BA'];
 
     function spawnHeartBurst(x, y, count = 22) {
+      if (!fxCtx || reducedMotion.matches) return;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
         const speed = 2.5 + Math.random() * 5.2;
@@ -690,6 +723,7 @@
     }
 
     function spawnCelebrationShower(count = 65) {
+      if (!fxCtx || reducedMotion.matches) return;
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * window.innerWidth,
@@ -722,6 +756,7 @@
     function startParticlesLoop() {
       if (animFrameId) return;
       function render() {
+        if (reducedMotion.matches) particles.length = 0;
         fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
@@ -789,6 +824,7 @@
 
     const countdownView = document.getElementById('countdownView');
     const celebrationView = document.getElementById('celebrationView');
+    const celebrationHeading = document.getElementById('celebrationHeading');
 
     const progressFill = document.getElementById('progressFill');
     const walkingSoldier = document.getElementById('walkingSoldier');
@@ -796,40 +832,46 @@
     const progressCaption = document.getElementById('progressCaption');
 
     let isPreviewCelebration = false;
-    let celebrationTriggered = false;
-    let prevValues = { d: '', h: '', m: '', s: '' };
+    let countdownTimer;
 
-    function updateDigitWithPop(el, newVal, key) {
-      if (prevValues[key] !== newVal) {
-        el.textContent = newVal;
-        el.classList.remove('pop-tick');
-        // Force reflow để animation chạy lại mượt mà
-        void el.offsetWidth;
-        el.classList.add('pop-tick');
-        prevValues[key] = newVal;
-      }
+    function restartAnimation(element, className) {
+      if (reducedMotion.matches) return;
+      element.classList.remove(className);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => element.classList.add(className));
+      });
     }
 
-    function updateCountdown() {
+    function updateDigitWithPop(element, value) {
+      const text = String(value).padStart(2, '0');
+      if (element.textContent === text) return;
+      element.textContent = text;
+      restartAnimation(element, 'pop-tick');
+    }
+
+    function updateCountdown(fromPreviewToggle = false) {
       const now = Date.now();
       const diff = TARGET_TIME - now;
       const reachedZero = diff <= 0;
 
       if (reachedZero || isPreviewCelebration) {
+        if (!reachedZero && !fromPreviewToggle) return;
+
         countdownView.classList.add('hidden');
         celebrationView.classList.remove('hidden');
+        updateJourney(100, 'Anh đã về tới nhà rồi nè! ❤️');
 
-        // Cập nhật thanh tiến trình lên 100%
-        progressFill.style.width = '100%';
-        walkingSoldier.style.left = '90%';
-        progressPercentText.textContent = '100%';
-        progressCaption.textContent = 'Anh đã về tới nhà rồi nè! ❤️';
-
-        if (!celebrationTriggered) {
-          celebrationTriggered = true;
-          spawnCelebrationShower(75);
-          playCuteChime('celebrate');
+        if (reachedZero) {
+          clearInterval(countdownTimer);
+          const previewHadFocus = document.activeElement === previewToggleBtn;
+          isPreviewCelebration = false;
+          previewToggleBtn.setAttribute('aria-pressed', 'false');
+          previewControls.hidden = true;
+          if (previewHadFocus) celebrationHeading.focus();
         }
+
+        spawnCelebrationShower(75);
+        playCuteChime('celebrate', fromPreviewToggle);
         return;
       }
 
@@ -837,44 +879,50 @@
       countdownView.classList.remove('hidden');
       celebrationView.classList.add('hidden');
 
-      const totalSeconds = Math.floor(diff / 1000);
+      const totalSeconds = Math.ceil(diff / 1000);
       const days = Math.floor(totalSeconds / 86400);
       const hours = Math.floor((totalSeconds % 86400) / 3600);
       const minutes = Math.floor((totalSeconds % 3600) / 60);
       const seconds = totalSeconds % 60;
 
-      updateDigitWithPop(daysEl, String(days).padStart(2, '0'), 'd');
-      updateDigitWithPop(hoursEl, String(hours).padStart(2, '0'), 'h');
-      updateDigitWithPop(minutesEl, String(minutes).padStart(2, '0'), 'm');
-      updateDigitWithPop(secondsEl, String(seconds).padStart(2, '0'), 's');
+      updateDigitWithPop(daysEl, days);
+      updateDigitWithPop(hoursEl, hours);
+      updateDigitWithPop(minutesEl, minutes);
+      updateDigitWithPop(secondsEl, seconds);
 
-      // Tính % hành trình từ 12/11/2026 -> 12/12/2026
+      // Tính % hành trình từ 12/11/2026 -> 11/12/2026
       const totalDuration = TARGET_TIME - START_TIME;
       const elapsed = now - START_TIME;
       const rawPct = (elapsed / totalDuration) * 100;
       const pct = Math.max(0, Math.min(100, rawPct));
 
-      progressFill.style.width = pct.toFixed(2) + '%';
-      // Giữ vị trí icon chú bộ đội trong khoảng 6% -> 88% để không bị tràn mép
-      const soldierPos = 6 + (pct / 100) * 82;
-      walkingSoldier.style.left = soldierPos.toFixed(2) + '%';
-      progressPercentText.textContent = pct.toFixed(1) + '%';
-
+      let caption = 'Sắp chạm đích rồi, chuẩn bị ôm anh nha! 🎉';
       if (pct < 30) {
-        progressCaption.textContent = 'Mới đi được một đoạn, cố lên nhé! 💪';
+        caption = 'Mới đi được một đoạn, cố lên nhé! 💪';
       } else if (pct < 60) {
-        progressCaption.textContent = 'Gần được nửa chặng đường rồi nè! 🌸';
+        caption = 'Gần được nửa chặng đường rồi nè! 🌸';
       } else if (pct < 85) {
-        progressCaption.textContent = 'Đi qua hơn nửa đường về với em rồi! 💖';
-      } else {
-        progressCaption.textContent = 'Sắp chạm đích rồi, chuẩn bị ôm anh nha! 🎉';
+        caption = 'Đi qua hơn nửa đường về với em rồi! 💖';
       }
+      updateJourney(pct, caption);
+    }
+
+    function updateJourney(percent, caption) {
+      const position = `${percent.toFixed(2)}%`;
+      progressFill.style.width = position;
+      walkingSoldier.style.left = position;
+
+      const label = percent === 100 ? '100%' : `${Math.min(percent, 99.9).toFixed(1)}%`;
+      if (progressPercentText.textContent !== label) progressPercentText.textContent = label;
+      if (progressCaption.textContent !== caption) progressCaption.textContent = caption;
     }
 
     // =========================================================================
     // 5. TÍNH NĂNG GỬI CÁI ÔM & TOAST THÔNG BÁO
     // =========================================================================
-    let hugCount = safeGetStorage(STORAGE_KEYS.HUGS, 0);
+    const storedHugCount = safeGetStorage(STORAGE_KEYS.HUGS, 0);
+    const parsedHugCount = typeof storedHugCount === 'string' ? Number(storedHugCount) : storedHugCount;
+    let hugCount = Number.isSafeInteger(parsedHugCount) && parsedHugCount >= 0 ? parsedHugCount : 0;
     const hugCountEl = document.getElementById('hugCount');
     const hugBtn = document.getElementById('hugBtn');
     const miniToast = document.getElementById('miniToast');
@@ -884,21 +932,17 @@
 
     function showToast(message) {
       miniToast.textContent = message;
-      miniToast.classList.remove('hidden', 'toast-in');
-      void miniToast.offsetWidth;
-      miniToast.classList.add('toast-in');
+      restartAnimation(miniToast, 'toast-in');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        miniToast.classList.add('hidden');
+        miniToast.textContent = '';
       }, 2400);
     }
 
     hugBtn.addEventListener('click', (e) => {
       hugCount += 1;
       hugCountEl.textContent = hugCount;
-      hugCountEl.classList.remove('pop-tick');
-      void hugCountEl.offsetWidth;
-      hugCountEl.classList.add('pop-tick');
+      restartAnimation(hugCountEl, 'pop-tick');
       safeSetStorage(STORAGE_KEYS.HUGS, hugCount);
 
       // Lấy tọa độ nút để bắn tim từ đúng chỗ bấm
@@ -926,15 +970,11 @@
     function renderNote(index, animate = true) {
       sweetNoteText.textContent = SWEET_NOTES[index];
       noteIndexBadge.textContent = `#${index + 1}/${SWEET_NOTES.length}`;
-      if (animate) {
-        noteBox.classList.remove('note-reveal');
-        void noteBox.offsetWidth;
-        noteBox.classList.add('note-reveal');
-      }
+      if (animate) restartAnimation(noteBox, 'note-reveal');
     }
     renderNote(currentNoteIdx, false);
 
-    newNoteBtn.addEventListener('click', (e) => {
+    newNoteBtn.addEventListener('click', () => {
       let nextIdx = currentNoteIdx;
       while (nextIdx === currentNoteIdx && SWEET_NOTES.length > 1) {
         nextIdx = Math.floor(Math.random() * SWEET_NOTES.length);
@@ -948,89 +988,108 @@
     });
 
     // =========================================================================
-    // 7. TÍNH NĂNG CHECKLIST NGÀY VỀ 12/12
+    // 7. TÍNH NĂNG CHECKLIST NGÀY VỀ 11/12
     // =========================================================================
-    let checklist = safeGetStorage(STORAGE_KEYS.CHECKLIST, DEFAULT_CHECKLIST);
-    if (!Array.isArray(checklist) || checklist.length === 0) {
-      checklist = [...DEFAULT_CHECKLIST];
+    function loadChecklist() {
+      const saved = safeGetStorage(STORAGE_KEYS.CHECKLIST, null);
+      if (Array.isArray(saved)) {
+        const validItems = saved.filter(item => item && typeof item.text === 'string' && item.text.trim());
+        if (validItems.length > 0 || saved.length === 0) {
+          return validItems.map(item => ({ ...item, done: item.done === true }));
+        }
+      }
+      return DEFAULT_CHECKLIST.map(item => ({ ...item }));
     }
 
+    const checklist = loadChecklist();
+
     const checklistContainer = document.getElementById('checklistContainer');
+    const checklistEmpty = document.getElementById('checklistEmpty');
     const checklistProgress = document.getElementById('checklistProgress');
     const addWishForm = document.getElementById('addWishForm');
     const newWishInput = document.getElementById('newWishInput');
 
-    function renderChecklist() {
-      checklistContainer.innerHTML = '';
+    function updateChecklistProgress() {
       const doneCount = checklist.filter(item => item.done).length;
       checklistProgress.textContent = `${doneCount}/${checklist.length}`;
+      checklistEmpty.hidden = checklist.length > 0;
+    }
 
-      checklist.forEach((item) => {
+    function renderChecklist() {
+      checklistContainer.replaceChildren();
+      updateChecklistProgress();
+
+      checklist.forEach((item, index) => {
         const li = document.createElement('li');
-        li.className = `flex items-center justify-between gap-2.5 p-3 rounded-2xl border-2 transition-all ${
-          item.done
-            ? 'bg-sage-50/90 border-sage-200'
-            : 'bg-white/90 border-blush-100 hover:border-blush-200'
-        }`;
+        const checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.setAttribute('role', 'checkbox');
+        checkBtn.className = 'flex min-h-[44px] min-w-0 flex-1 items-center gap-3 rounded-lg text-left';
 
-        // Nút tick + nội dung
-        const leftBtn = document.createElement('button');
-        leftBtn.type = 'button';
-        leftBtn.className = 'flex items-center gap-3 flex-1 text-left focus:outline-none';
-        leftBtn.addEventListener('click', () => {
+        const checkCircle = document.createElement('span');
+        checkCircle.setAttribute('aria-hidden', 'true');
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = item.text;
+        checkBtn.append(checkCircle, textSpan);
+
+        function updateItem() {
+          checkBtn.setAttribute('aria-checked', String(item.done));
+          li.className = `flex items-center justify-between gap-2.5 p-3 rounded-2xl border-2 transition-colors ${
+            item.done ? 'bg-sage-50/90 border-sage-200' : 'bg-white/90 border-blush-100 hover:border-blush-200'
+          }`;
+          checkCircle.className = `w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
+            item.done ? 'bg-sage-700 text-white' : 'bg-blush-50 border-2 border-blush-600/80'
+          }`;
+          checkCircle.textContent = item.done ? '✓' : '';
+          textSpan.className = `min-w-0 break-words text-sm font-semibold leading-snug ${
+            item.done ? 'line-through text-sage-700' : 'text-ink'
+          }`;
+        }
+        updateItem();
+
+        checkBtn.addEventListener('click', () => {
           item.done = !item.done;
           safeSetStorage(STORAGE_KEYS.CHECKLIST, checklist);
-          renderChecklist();
+          updateItem();
+          updateChecklistProgress();
           if (item.done) {
             playCuteChime('note');
-            showToast('Yay! Chốt đơn điều này cho ngày 12/12 nhé 💖');
+            showToast('Yay! Chốt đơn điều này cho ngày 11/12 nhé 💖');
           }
         });
 
-        const checkCircle = document.createElement('span');
-        checkCircle.className = `w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
-          item.done
-            ? 'bg-sage-500 text-white'
-            : 'bg-blush-50 border-2 border-blush-300 text-transparent'
-        }`;
-        checkCircle.textContent = '✓';
-
-        const textSpan = document.createElement('span');
-        textSpan.className = `text-sm font-semibold leading-snug ${
-          item.done ? 'line-through text-sage-600/80' : 'text-[#4A333B]'
-        }`;
-        textSpan.textContent = item.text;
-
-        leftBtn.appendChild(checkCircle);
-        leftBtn.appendChild(textSpan);
-
-        // Nút xóa mục
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
-        delBtn.title = 'Xóa mục này';
-        delBtn.className = 'p-1.5 rounded-xl text-[#C0A6AF] hover:text-rose-500 hover:bg-rose-50 transition-colors text-xs font-bold shrink-0';
+        delBtn.setAttribute('aria-label', `Xóa “${item.text}”`);
+        delBtn.className = 'min-h-[44px] min-w-[44px] rounded-xl text-ink-muted hover:text-rose-700 hover:bg-rose-50 transition-colors text-xs font-bold shrink-0';
         delBtn.textContent = '✕';
         delBtn.addEventListener('click', () => {
-          checklist = checklist.filter(w => w.id !== item.id);
+          checklist.splice(index, 1);
           safeSetStorage(STORAGE_KEYS.CHECKLIST, checklist);
           renderChecklist();
+          const nextIndex = Math.min(index, checklist.length - 1);
+          const nextControl = checklistContainer.children[nextIndex]?.lastElementChild;
+          (nextControl || newWishInput).focus({ preventScroll: true });
         });
 
-        li.appendChild(leftBtn);
-        li.appendChild(delBtn);
+        li.append(checkBtn, delBtn);
         checklistContainer.appendChild(li);
       });
     }
+
+    newWishInput.addEventListener('input', () => newWishInput.setCustomValidity(''));
 
     addWishForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const val = newWishInput.value.trim();
       if (!val) {
-        showToast('Em nhập điều muốn làm cùng anh đã nha 🌸');
+        newWishInput.setCustomValidity('Em nhập điều muốn làm cùng anh đã nha 🌸');
+        newWishInput.reportValidity();
         return;
       }
       checklist.push({
-        id: 'w_' + Date.now(),
+        id: `w_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`,
         text: val,
         done: false
       });
@@ -1038,7 +1097,7 @@
       newWishInput.value = '';
       renderChecklist();
       playCuteChime('note');
-      showToast('Đã thêm vào danh sách hẹn hò 12/12! ✨');
+      showToast('Đã thêm vào danh sách hẹn hò 11/12! ✨');
     });
 
     renderChecklist();
@@ -1051,6 +1110,7 @@
     const soundLabel = document.getElementById('soundLabel');
 
     function updateSoundUI() {
+      soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
       soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
       soundLabel.textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
     }
@@ -1065,21 +1125,21 @@
 
     const previewToggleBtn = document.getElementById('previewToggleBtn');
     const previewBtnIcon = document.getElementById('previewBtnIcon');
-    const previewBtnText = document.getElementById('previewBtnText');
+    const previewReturnText = document.getElementById('previewReturnText');
+    const previewControls = document.getElementById('previewControls');
     const moreConfettiBtn = document.getElementById('moreConfettiBtn');
 
     previewToggleBtn.addEventListener('click', () => {
       isPreviewCelebration = !isPreviewCelebration;
+      previewToggleBtn.setAttribute('aria-pressed', String(isPreviewCelebration));
+      previewBtnIcon.textContent = isPreviewCelebration ? '⏳' : '🎉';
+      previewReturnText.hidden = !isPreviewCelebration;
+      updateCountdown(true);
+
       if (isPreviewCelebration) {
-        celebrationTriggered = false;
-        previewBtnIcon.textContent = '⏳';
-        previewBtnText.textContent = 'Quay lại đồng hồ đếm ngược';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        previewBtnIcon.textContent = '🎉';
-        previewBtnText.textContent = 'Xem thử ngày về 12/12';
+        celebrationHeading.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       }
-      updateCountdown();
     });
 
     moreConfettiBtn.addEventListener('click', () => {
@@ -1091,8 +1151,8 @@
     // 9. KHỞI CHẠY ỨNG DỤNG
     // =========================================================================
     initBackgroundParticles();
+    countdownTimer = setInterval(updateCountdown, 1000);
     updateCountdown();
-    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
